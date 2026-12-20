@@ -20,3 +20,4 @@ infrastructure/cdk/cdk.context.json
 # generated
 docs/REGION_MODEL_MATRIX.generated.md
 infrastructure/cdk/cdk-outputs.json
+demo/*.mp4
