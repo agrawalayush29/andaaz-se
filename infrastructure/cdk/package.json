@@ -1,0 +1,24 @@
+{
+  "name": "andaaz-infra",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "andaaz": "bin/app.ts"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "synth": "cdk synth --quiet",
+    "test": "node --test --import tsx test/*.test.ts",
+    "cdk": "cdk"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "aws-cdk": "2.1151.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}

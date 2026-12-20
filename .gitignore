@@ -1,0 +1,22 @@
+# secrets / local config
+.env
+.env.*
+!.env.example
+*.pem
+credentials*
+.claude/settings.local.json
+# python
+__pycache__/
+*.pyc
+backend/.venv/
+backend/.build/
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+frontend/dist/
+infrastructure/cdk/cdk.out/
+infrastructure/cdk/cdk.context.json
+# generated
+docs/REGION_MODEL_MATRIX.generated.md
+infrastructure/cdk/cdk-outputs.json

@@ -1,0 +1,18 @@
+{
+  "_note": "Hand-written fixture in Amazon Transcribe batch output format. NOT a real Transcribe result. Used for tests and APP_MODE=local only.",
+  "jobName": "fixture",
+  "results": {
+    "transcripts": [{"transcript": "fixture"}],
+    "items": [],
+    "audio_segments": [
+      {"id": 0, "start_time": "0.0", "end_time": "5.2", "items": [], "transcript": "आज मैं आपको दादी वाली dal tadka बनाना सिखाती हूँ, ये चार लोगों के लिए है।"},
+      {"id": 1, "start_time": "5.2", "end_time": "12.8", "items": [], "transcript": "एक कटोरी अरहर की दाल लो, अच्छे से धो लो और तीन गिलास पानी में cooker में डालो।"},
+      {"id": 2, "start_time": "12.8", "end_time": "18.0", "items": [], "transcript": "उसमें आधा चम्मच हल्दी और नमक स्वाद अनुसार डालो।"},
+      {"id": 3, "start_time": "18.0", "end_time": "24.5", "items": [], "transcript": "तीन सीटी आने दो, फिर cooker को ठंडा होने दो।"},
+      {"id": 4, "start_time": "24.5", "end_time": "32.0", "items": [], "transcript": "तड़के के लिए 2 चम्मच घी गरम करो, थोड़ा सा जीरा डालो, जब जीरा चटकने लगे।"},
+      {"id": 5, "start_time": "32.0", "end_time": "39.5", "items": [], "transcript": "फिर एक मुट्ठी लहसुन बारीक कटा हुआ और 2-3 सूखी लाल मिर्च डालो।"},
+      {"id": 6, "start_time": "39.5", "end_time": "46.0", "items": [], "transcript": "लहसुन सुनहरा होने तक भूनो, बस अंदाज़ से, जलना नहीं चाहिए।"},
+      {"id": 7, "start_time": "46.0", "end_time": "52.0", "items": [], "transcript": "ये तड़का दाल पर डालो, ऊपर से चुटकी भर हींग और हरा धनिया।"}
+    ]
+  }
+}

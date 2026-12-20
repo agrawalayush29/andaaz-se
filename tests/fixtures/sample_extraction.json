@@ -1,0 +1,28 @@
+{
+  "title": "Dadi ki Dal Tadka",
+  "description": "Grandmother's everyday arhar dal with a garlic-chilli tadka.",
+  "servings_text": "चार",
+  "total_time_text": null,
+  "equipment": ["pressure cooker"],
+  "ingredients": [
+    {"name_original": "अरहर की दाल", "name_romanized": "arhar ki dal", "name_normalized": "split pigeon peas (toor dal)", "quantity_text": "एक कटोरी", "segment_ids": ["s1"]},
+    {"name_original": "पानी", "name_romanized": "paani", "name_normalized": "water", "quantity_text": "तीन गिलास", "segment_ids": ["s1"]},
+    {"name_original": "हल्दी", "name_romanized": "haldi", "name_normalized": "turmeric", "quantity_text": "आधा चम्मच", "segment_ids": ["s2"]},
+    {"name_original": "नमक", "name_romanized": "namak", "name_normalized": "salt", "quantity_text": "स्वाद अनुसार", "segment_ids": ["s2"]},
+    {"name_original": "घी", "name_romanized": "ghee", "name_normalized": "ghee", "quantity_text": "2 चम्मच", "segment_ids": ["s4"]},
+    {"name_original": "जीरा", "name_romanized": "jeera", "name_normalized": "cumin seeds", "quantity_text": "थोड़ा सा", "segment_ids": ["s4"]},
+    {"name_original": "लहसुन", "name_romanized": "lahsun", "name_normalized": "garlic, finely chopped", "quantity_text": "एक मुट्ठी", "segment_ids": ["s5"]},
+    {"name_original": "सूखी लाल मिर्च", "name_romanized": "sookhi laal mirch", "name_normalized": "dried red chillies", "quantity_text": "2-3", "segment_ids": ["s5"]},
+    {"name_original": "हींग", "name_romanized": "hing", "name_normalized": "asafoetida", "quantity_text": "चुटकी भर", "segment_ids": ["s7"]},
+    {"name_original": "हरा धनिया", "name_romanized": "hara dhaniya", "name_normalized": "fresh coriander", "quantity_text": null, "segment_ids": ["s7"]}
+  ],
+  "steps": [
+    {"instruction_original": "एक कटोरी अरहर की दाल लो, अच्छे से धो लो और तीन गिलास पानी में cooker में डालो।", "instruction_romanized": "Ek katori arhar ki dal lo, achhe se dho lo aur teen gilas paani mein cooker mein daalo.", "instruction_normalized": "Wash one katori of toor dal well and put it in the pressure cooker with three glasses of water.", "cues": [], "duration_text": null, "segment_ids": ["s1"]},
+    {"instruction_original": "उसमें आधा चम्मच हल्दी और नमक स्वाद अनुसार डालो।", "instruction_romanized": "Usmein aadha chammach haldi aur namak swaad anusaar daalo.", "instruction_normalized": "Add half a spoon of turmeric and salt to taste.", "cues": [], "duration_text": null, "segment_ids": ["s2"]},
+    {"instruction_original": "तीन सीटी आने दो, फिर cooker को ठंडा होने दो।", "instruction_romanized": "Teen seeti aane do, phir cooker ko thanda hone do.", "instruction_normalized": "Cook for three whistles, then let the cooker cool down.", "cues": ["तीन सीटी"], "duration_text": "तीन सीटी", "segment_ids": ["s3"]},
+    {"instruction_original": "तड़के के लिए 2 चम्मच घी गरम करो, थोड़ा सा जीरा डालो, जब जीरा चटकने लगे।", "instruction_romanized": "Tadke ke liye 2 chammach ghee garam karo, thoda sa jeera daalo, jab jeera chatakne lage.", "instruction_normalized": "For the tadka, heat 2 spoons of ghee and add a little cumin; wait until it crackles.", "cues": ["जब जीरा चटकने लगे"], "duration_text": null, "segment_ids": ["s4"]},
+    {"instruction_original": "फिर एक मुट्ठी लहसुन बारीक कटा हुआ और 2-3 सूखी लाल मिर्च डालो।", "instruction_romanized": "Phir ek mutthi lahsun bareek kata hua aur 2-3 sookhi laal mirch daalo.", "instruction_normalized": "Add a handful of finely chopped garlic and 2-3 dried red chillies.", "cues": [], "duration_text": null, "segment_ids": ["s5"]},
+    {"instruction_original": "लहसुन सुनहरा होने तक भूनो, बस अंदाज़ से, जलना नहीं चाहिए।", "instruction_romanized": "Lahsun sunehra hone tak bhuno, bas andaaz se, jalna nahin chahiye.", "instruction_normalized": "Fry until the garlic turns golden — judge by eye; it must not burn.", "cues": ["सुनहरा होने तक", "जलना नहीं चाहिए"], "duration_text": "अंदाज़ से", "segment_ids": ["s6"]},
+    {"instruction_original": "ये तड़का दाल पर डालो, ऊपर से चुटकी भर हींग और हरा धनिया।", "instruction_romanized": "Ye tadka dal par daalo, upar se chutki bhar hing aur hara dhaniya.", "instruction_normalized": "Pour the tadka over the dal; finish with a pinch of asafoetida and fresh coriander.", "cues": [], "duration_text": null, "segment_ids": ["s7"]}
+  ]
+}

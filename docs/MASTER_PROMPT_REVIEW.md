@@ -1,0 +1,39 @@
+# Master Prompt Review & v2 Amendments
+
+Source: `Andaaz_Se_AWS_First_Full_Master_Prompt.docx` (v1).
+How to use: paste the v1 master contract, then paste **Section B** of this file. Where B conflicts with v1, B wins.
+
+## A. What v1 gets right (keep)
+
+- AWS-only policy with explicit "libraries are not platforms" clarification.
+- Honesty rules: no fake progress, no fabricated timestamps/confidence, no "production-ready" claims without evidence.
+- "Never turn *thoda sa* into an exact amount" + deterministic scaling. This is the product's core idea.
+- Provenance on every field; transcript treated as untrusted data (prompt-injection aware).
+- Approval gate before creating billable resources.
+
+## B. Problems found and the v2 fix for each
+
+| # | Problem in v1 | Why it matters | v2 amendment |
+|---|---|---|---|
+| 1 | Every item is equally mandatory (WAF, CodePipeline, Config, GuardDuty, 15 docs, 10 production gates). | A hackathon team cannot finish it; the agent will spread effort thin and the demo path will be incomplete. | Add priority tiers. **P0 (demo slice):** Cognito, API GW, Lambda, S3, DynamoDB, Step Functions, Transcribe, Bedrock, CloudFront+OAC, basic alarms, budgets, frontend journey. **P1:** WAF, CodePipeline, X-Ray dashboards, malware scan, transcript correction→re-extract. **P2:** Config, GuardDuty, Route 53 custom domain, SBOM, full doc set. Build P0 end-to-end before any P1. |
+| 2 | Transcribe completion mechanism left open ("choose one"). | Agents dither or build two. | **Decided:** Step Functions *direct SDK integration* `aws-sdk:transcribe:startTranscriptionJob`, then a `Wait 15s → GetTranscriptionJob → Choice` loop capped at 120 iterations (30 min) → FAILED(TRANSCRIBE_TIMEOUT). No Lambda needed for Transcribe calls. Execution name = `job_id` (free idempotency). Transcribe output goes to **our** media bucket (`OutputBucketName`), never the AWS-managed URI. |
+| 3 | SQS+DLQ "where justified" but nothing in the flow justifies it. | Duplicate orchestration paths. | **No SQS in P0.** Step Functions retries/catches are the retry layer; a failed execution is visible as FAILED job state + CloudWatch alarm on `ExecutionsFailed`. |
+| 4 | Seven LLM "tools" (`parse_ingredient_mentions`, `validate_recipe_schema`, …) are mostly deterministic functions. | Making an LLM call deterministic code via tool-use adds latency, cost and non-determinism, and weakens the "deterministic code for quantities" rule. | **One** Strands agent call with `structured_output(ExtractionResult)` (Pydantic, `extra=forbid`). Then **deterministic Python** does: quantity parsing, vague-phrase guardrail, evidence validation, uncertainty classification, clarification generation. Strands tools reserved for P1 image analysis. |
+| 5 | Script/transliteration not specified. | Transcribe `hi-IN` emits **Devanagari**; most Hinglish users read Roman script; English words get transliterated into Devanagari. | Store `original` (as transcribed), `romanized` (model-provided, labelled as such) and `normalized_en`. UI toggle between scripts. Lexicon of vague phrases covers both scripts. |
+| 6 | Language mode fixed to hi-IN. | Code-switching. | Test corpus compares `LanguageCode=hi-IN` vs `IdentifyMultipleLanguages` with `[hi-IN, en-IN]`; choose by measured WER, record in `REGION_MODEL_MATRIX.md`. Default `hi-IN` until measured. |
+| 7 | Media limits vague ("validate size, duration, codec"). | Unbounded cost and abuse. | Audio: `webm/opus` (browser MediaRecorder), `m4a`, `mp3`, `wav`, `ogg`; ≤100 MB; ≤30 min. Images: jpeg/png/webp ≤10 MB, ≤6 per recipe. Presigned PUT expires in 5 min, content-type is signed. Magic-byte check before workflow start. |
+| 8 | Job states `CREATED` and `UPLOAD_PENDING` overlap; `DELETION_PENDING/DELETED` mix recipe lifecycle into job lifecycle; no transition table. | Inconsistent implementations, untestable. | Job: `UPLOAD_PENDING → UPLOADED → QUEUED → TRANSCRIBING → EXTRACTING → VALIDATING → (NEEDS_CLARIFICATION \| COMPLETED)`, any non-terminal `→ FAILED \| CANCELLED`, `NEEDS_CLARIFICATION → COMPLETED`. Deletion is a recipe concern (cascade, see #12). Explicit table in `backend/src/andaaz/domain/states.py`, enforced with DynamoDB conditional writes. |
+| 9 | "Local mocks for tests only" — no way to develop or demo the UI without live AWS. | Team blocked on credentials; tempts faking. | Allow `APP_MODE=local` with `Fake*` adapters for UI development **only**. Every fake output carries `provenance.source="LOCAL_FAKE"` and the UI shows a permanent "LOCAL MODE — not live AI" banner. `APP_MODE=local` is rejected at Lambda cold start. |
+| 10 | Token storage: "avoid localStorage where feasible". | Ambiguous. | Amplify Auth v6 (AWS library) with **SRP sign-in in our own UI** (no Hosted UI: its callback URL is the CloudFront domain, which would create a CDK stack cycle), tokens in `sessionStorage` (P0); refresh-token cookie pattern is P2. Strict CSP on the CloudFront response headers policy. |
+| 11 | CORS strategy. | Cross-origin API adds CORS risk and config. | **Single origin:** CloudFront routes `/api/*` to API Gateway, default to S3. No CORS needed in prod; local dev uses Vite proxy. |
+| 12 | Deletion/retention underspecified. | Privacy promise is a core value. | Recipe delete cascades: DynamoDB items → S3 media + transcript JSON → `DeleteTranscriptionJob`. Raw audio lifecycle: 30 days unless user pins it. Logs 14 days. PITR on the table. |
+| 13 | No per-user cost guardrails. | A single user can run up Transcribe/Bedrock bills. | Per-user quota item in DynamoDB: 10 jobs/day, 60 audio-minutes/day (conditional update counter). Extractor Lambda reserved concurrency 5. Bedrock `maxTokens` capped. Budget alarm at $20/$50. |
+| 14 | `backend/infrastructure-adapters/` | Hyphen is not a valid Python package name. | `backend/src/andaaz/adapters/`. |
+| 15 | No measurable quality bar for the AI. | "Works" is subjective. | Eval on test corpus: transcript WER (reported, no target), ingredient recall ≥ 80%, **invented-quantity rate = 0** (hard gate), every step has ≥1 valid evidence ref or is marked `unknown`. |
+| 16 | Stage 1 says "run after the previous stage passes". | Copy-paste wording bug. | Ignore for Stage 1. |
+| 17 | Lambda runtime/arch unspecified. | Packaging failures (pydantic-core is native). | Python 3.12, arm64, dependencies in a layer built with `pip --platform manylinux2014_aarch64 --only-binary=:all:`. |
+| 18 | Demo has a single point of failure (live network/Bedrock). | Hackathon Wi-Fi. | Run live first; keep a **real** previously processed recipe in the library, labelled with its original processing timestamp, as fallback. Never present it as live. |
+| 19 | DynamoDB design left fully open. | Over-engineered GSIs. | Single table `andaaz`: `PK=USER#{sub}`, `SK=RECIPE#{id}` / `JOB#{id}` / `QUOTA#{yyyy-mm-dd}` / `CONSENT#{ts}`. Ownership is structural: every key starts with the caller's `sub` taken from the JWT. No GSI in P0. Recipe stored as one item with `version` (optimistic lock); transcript segments in S3 JSON. |
+| 20 | (found while building) CloudFront distribution-wide SPA error pages (403/404 → index.html). | Would turn every API 404/403 into an HTML 200 — breaks the API and hides auth errors. | SPA rewrite is a CloudFront Function on the S3 behaviour only; `/api/*` passes through untouched. |
+| 21 | (found while building) Transcribe `hi-IN` output is Devanagari; Unicode nukta letters (ड़) have two encodings. | Vague-phrase detection ("थोड़ा") silently fails → a vague amount could be shown without its warning. | All lexicons and transcript text are NFC-normalised before matching; regression test covers both encodings. |
+| 22 | (found while building) `pip --platform` evaluates environment markers for the *host* (pulls `pywin32` into a Linux layer). | Lambda layer can't be built on Windows. | Layer built with `uv --python-platform aarch64-manylinux2014`. |

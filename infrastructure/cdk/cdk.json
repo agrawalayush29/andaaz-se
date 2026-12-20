@@ -1,0 +1,21 @@
+{
+  "app": "npx tsx bin/app.ts",
+  "context": {
+    "envName": "dev",
+    "region": "ap-south-1",
+    "bedrockModelId": "in.anthropic.claude-haiku-5-5",
+    "bedrockAllowedRegions": [
+      "ap-south-1",
+      "ap-south-2"
+    ],
+    "alarmEmail": "",
+    "monthlyBudgetUsd": 30,
+    "devOrigins": [
+      "http://localhost:5173"
+    ],
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong",
+    "@aws-cdk/aws-iam:minimizePolicies": true
+  }
+}
