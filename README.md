@@ -21,7 +21,7 @@ Transcribe, Bedrock, DynamoDB, CloudWatch/X-Ray, Budgets — all defined in AWS 
   validation and storage are real.
 - **Tests:** 45 backend (pytest + moto) and 9 CDK assertion tests pass.
 
-Full details: [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) · Hackathon writeup: [WRITEUP.md](WRITEUP.md)
+Full details: [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) · Hackathon writeup: [WRITEUP.md](WRITEUP.md) · Team: [CONTRIBUTORS.md](CONTRIBUTORS.md)
 
 ## Layout
 

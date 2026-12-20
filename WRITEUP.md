@@ -4,6 +4,8 @@
 
 **Repo:** https://github.com/agrawalayush29/andaaz-se · **Demo video:** _<add your YouTube link>_
 
+**Team:** Ayush Agrawal (lead), Shourya Pachouri, Ayush Gupta, Someah Varshney. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 ## The problem
 Every winter, families make gajar ka halwa, sarson ka saag and pinni the way Dadi does, and almost none of it is
 written down. Ask how much salt and the answer is *"andaaz se"* (by feel), *"thoda sa ghee"* (a little ghee), or
