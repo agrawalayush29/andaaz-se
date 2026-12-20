@@ -54,15 +54,17 @@ Not started (requires deployment).
 - Library search filters the current page only.
 - Duration (≤30 min) is enforced by Transcribe timeout, not checked before processing.
 
-## Deployment log — 2026-12-20 (dev, account 600178453319, ap-south-1)
+## Deployment log — 2026-12-20 (dev, ap-south-1)
 | Stack | Status |
 |---|---|
 | CDKToolkit (bootstrap) | ✅ deployed (default CloudFormation execution policy = AdministratorAccess; tighten later) |
 | Andaaz-dev-Data | ✅ deployed |
-| Andaaz-dev-Identity | ✅ deployed (UserPoolId `ap-south-1_NwLWEomuz`) |
+| Andaaz-dev-Identity | ✅ deployed (Cognito user pool, SRP auth) |
 | Andaaz-dev-Backend | ✅ deployed — API `https://iqeqxa000i.execute-api.ap-south-1.amazonaws.com`; smoke: no/forged token → 401, direct Lambda invoke → 200 from DynamoDB |
 | Andaaz-dev-Edge | ❌ blocked: "Your account must be verified before you can add new CloudFront resources" (AWS Support) |
 
 Account-level blockers (need an AWS Support case): CloudFront verification; Bedrock `Operation not allowed` on every model.
 New-account Lambda concurrency limit is 10, so `extractConcurrency` is unset for dev (set `-c extractConcurrency=5` once the limit is raised).
 Until CloudFront works: `npm --prefix frontend run dev -- --mode aws` runs the UI locally against the deployed backend.
+
+Live-AWS localhost mode (`scripts/live_aws_api.py`) was exercised end to end on 2026-12-20: browser → S3 presigned upload → DynamoDB → Amazon Transcribe hi-IN (COMPLETED, 7 segments, 84–98% confidence) → Strands/Bedrock call (refused by the account) → labelled sample extraction → deterministic validation → DynamoDB.

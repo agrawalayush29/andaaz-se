@@ -12,9 +12,16 @@ Transcribe, Bedrock, DynamoDB, CloudWatch/X-Ray, Budgets — all defined in AWS 
 
 ## Status (honest)
 
-See [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md). Short version: code, infra and UI for the full
-P0 journey exist and are tested locally; **nothing is deployed yet** and the live Transcribe/Bedrock path has
-not been exercised (blocked on AWS credentials + model choice).
+- **Deployed (ap-south-1, dev):** the Data, Identity and Backend stacks: S3, DynamoDB, Cognito, API Gateway, Lambda,
+  Step Functions, and CloudWatch alarms.
+- **Live AWS from localhost:** the demo runs the real app on localhost against real S3, DynamoDB and Amazon Transcribe
+  (hi-IN). See "Live-AWS localhost mode" below.
+- **Blocked by AWS on our new account:** Bedrock (`Operation not allowed` on every model) and CloudFront (account
+  verification). Until Bedrock opens, recipe *structure* in the demo is a labelled sample; transcription, timestamps,
+  validation and storage are real.
+- **Tests:** 45 backend (pytest + moto) and 9 CDK assertion tests pass.
+
+Full details: [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md) · Hackathon writeup: [WRITEUP.md](WRITEUP.md)
 
 ## Layout
 
@@ -23,7 +30,7 @@ backend/src/andaaz/   domain/ (models, states, quantities, normalize)  adapters/
                       api/app.py (Lambda API)  workers/tasks.py (Step Functions tasks)  agents/extractor.py (Strands)
 infrastructure/cdk/   Data, Identity, Backend (API + workflow + alarms), Edge (CloudFront) stacks + assertion tests
 frontend/             React + TypeScript + Vite
-scripts/              local_api.py (local dev server), build_layer.sh, preflight.py
+scripts/              local_api.py (offline dev server), live_aws_api.py (localhost on real AWS), build_layer.sh, preflight.py
 tests/                unit/ (pytest, moto for AWS doubles), fixtures/
 docs/                 MASTER_PROMPT_REVIEW.md, IMPLEMENTATION_STATUS.md, DATABASE.md
 ```

@@ -21,3 +21,6 @@ infrastructure/cdk/cdk.context.json
 docs/REGION_MODEL_MATRIX.generated.md
 infrastructure/cdk/cdk-outputs.json
 demo/*.mp4
+
+# local editor / agent config
+.claude/
