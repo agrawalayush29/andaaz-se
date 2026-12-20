@@ -60,5 +60,9 @@ capture"): instead of guessing what the gesture meant, the app asks.
 - **Claude Code** (Anthropic): architecture review of our spec, code generation, tests, debugging and docs.
 - The app itself uses Amazon Bedrock (Claude Haiku 5.5) at runtime.
 
+## About the demo video
+- It's a live screen recording of the app running on localhost, in local mode with a labelled sample recipe. It also shows the real GitHub repo and the deployed API in ap-south-1.
+- The narration and the cook's sample recording are synthetic voices from **Amazon Polly**: the generative "Kajal" (en-IN) voice for the narration, and the neural "Kajal" (hi-IN) voice for the cook.
+
 ## Open source used
 React, Vite, Pydantic, boto3, Strands Agents, AWS CDK, Amplify JS (auth), moto (test doubles only).
