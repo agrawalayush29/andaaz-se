@@ -61,7 +61,13 @@ capture"): instead of guessing what the gesture meant, the app asks.
 - The app itself uses Amazon Bedrock (Claude Haiku 5.5) at runtime.
 
 ## About the demo video
-- It's a live screen recording of the app running on localhost, in local mode with a labelled sample recipe. It also shows the real GitHub repo and the deployed API in ap-south-1.
+- It's a live screen recording of the app on localhost in **live-AWS mode** (`scripts/live_aws_api.py`). On screen:
+  - the browser uploads straight to the real S3 bucket;
+  - the job and recipe are saved in the real DynamoDB table;
+  - a real Amazon Transcribe hi-IN job runs, with its timestamps and confidence shown;
+  - the Strands agent really calls Bedrock, and the account's refusal appears in the live backend log;
+  - a terminal runs AWS CLI commands live to show the S3 objects, the DynamoDB item, the Transcribe job, the deployed stacks and the state machine, and the API's 401.
+- The recipe *structure* is a labelled sample (`tests/fixtures/sample_extraction_gajar.json`), written against the real transcript because Bedrock isn't enabled yet. Validation, questions, timestamps and evidence playback run for real on it.
 - The narration and the cook's sample recording are synthetic voices from **Amazon Polly**: the generative "Kajal" (en-IN) voice for the narration, and the neural "Kajal" (hi-IN) voice for the cook.
 
 ## Open source used

@@ -1,0 +1,23 @@
+{
+  "title": "Dadi ka Gajar ka Halwa",
+  "description": "Winter carrot halwa, slow-cooked in ghee and milk.",
+  "servings_text": "4",
+  "total_time_text": null,
+  "equipment": ["kadhai"],
+  "ingredients": [
+    {"name_original": "लाल गाजर", "name_romanized": "laal gajar", "name_normalized": "red carrots, washed and grated", "quantity_text": "1 kg", "segment_ids": ["s1"]},
+    {"name_original": "घी", "name_romanized": "ghee", "name_normalized": "ghee", "quantity_text": "थोड़ा सा", "segment_ids": ["s2"]},
+    {"name_original": "दूध", "name_romanized": "doodh", "name_normalized": "milk", "quantity_text": "1/2 लीटर", "segment_ids": ["s4"]},
+    {"name_original": "चीनी", "name_romanized": "cheeni", "name_normalized": "sugar", "quantity_text": "अंदाज़ से", "segment_ids": ["s5"]},
+    {"name_original": "काजू बादाम", "name_romanized": "kaju badam", "name_normalized": "cashews and almonds", "quantity_text": "एक मुट्ठी", "segment_ids": ["s6"]},
+    {"name_original": "इलाइची पाउडर", "name_romanized": "elaichi powder", "name_normalized": "cardamom powder", "quantity_text": "चुटकी भर", "segment_ids": ["s6"]}
+  ],
+  "steps": [
+    {"instruction_original": "1 kg लाल गाजर लो, धो के कद्दूकस कर लो।", "instruction_romanized": "1 kg laal gajar lo, dho ke kaddukas kar lo.", "instruction_normalized": "Take 1 kg red carrots; wash and grate them.", "cues": [], "duration_text": null, "segment_ids": ["s1"]},
+    {"instruction_original": "कढ़ाई में थोड़ा सा घी डाल देना, गरम होने पर गाजर डालो और धीमी आंच पर भूनो।", "instruction_romanized": "Kadhai mein thoda sa ghee daal dena, garam hone par gajar daalo aur dheemi aanch par bhuno.", "instruction_normalized": "Add a little ghee to the kadhai; once hot, add the carrots and roast on a low flame.", "cues": ["धीमी आंच"], "duration_text": null, "segment_ids": ["s2"]},
+    {"instruction_original": "जब तक रंग बदल ना जाए और खुशबू ना आने लगे तब तक चलाते रहो।", "instruction_romanized": "Jab tak rang badal na jaaye aur khushboo na aane lage, tab tak chalaate raho.", "instruction_normalized": "Keep stirring until the colour changes and it smells fragrant.", "cues": ["रंग बदल ना जाए", "खुशबू ना आने लगे"], "duration_text": "जब तक रंग बदल ना जाए", "segment_ids": ["s3"]},
+    {"instruction_original": "फिर 1/2 लीटर दूध डालो और दूध सूखने तक पकाओ।", "instruction_romanized": "Phir 1/2 litre doodh daalo aur doodh sookhne tak pakao.", "instruction_normalized": "Add half a litre of milk and cook until the milk dries up.", "cues": ["दूध सूखने तक"], "duration_text": "दूध सूखने तक", "segment_ids": ["s4"]},
+    {"instruction_original": "चीनी अंदाज़ से डालो, बहुत मीठा नहीं चाहिए।", "instruction_romanized": "Cheeni andaaz se daalo, bahut meetha nahin chahiye.", "instruction_normalized": "Add sugar by feel — it shouldn't be too sweet.", "cues": ["बहुत मीठा नहीं"], "duration_text": null, "segment_ids": ["s5"]},
+    {"instruction_original": "ऊपर से एक मुट्ठी काजू बादाम और चुटकी भर इलाइची पाउडर।", "instruction_romanized": "Upar se ek mutthi kaju badam aur chutki bhar elaichi powder.", "instruction_normalized": "Finish with a handful of cashews and almonds and a pinch of cardamom powder.", "cues": [], "duration_text": null, "segment_ids": ["s6"]}
+  ]
+}

@@ -94,7 +94,7 @@ export default function RecipePage() {
 
   return (
     <article className="recipe">
-      {isLocal && <p className="tag demo block">Sample / Demo — generated from local fixtures, not by AWS AI</p>}
+      {isLocal && <p className="tag demo block">{import.meta.env.VITE_SAMPLE_TAG ?? "Sample / Demo — generated from local fixtures, not by AWS AI"}</p>}
       <header className="recipe-head">
         {editing ? (
           <EditHeader recipe={recipe} onDone={(r) => { if (r) { setRecipe({ ...recipe, ...r }); setTarget(r.servings ?? 0); } setEditing(false); }} />

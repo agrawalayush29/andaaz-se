@@ -30,7 +30,7 @@ function Shell() {
     <>
       {LOCAL_MODE && (
         <div className="local-banner" role="status">
-          LOCAL MODE — sample fixtures, not live AI. Nothing here was transcribed or extracted by AWS.
+          {import.meta.env.VITE_LOCAL_BANNER ?? "LOCAL MODE — sample fixtures, not live AI. Nothing here was transcribed or extracted by AWS."}
         </div>
       )}
       <header className="topbar">

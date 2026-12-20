@@ -73,3 +73,21 @@ npx cdk deploy --all -c bedrockModelId=<id> -c alarmEmail=<you@example.com>
 ```
 Then put the `UserPoolId` / `UserPoolClientId` outputs into `frontend/.env.local` (`VITE_AUTH_MODE=cognito`),
 rebuild the frontend and redeploy the Edge stack.
+
+## Live-AWS localhost mode (used for the demo video)
+
+The localhost app, backed by the deployed DynamoDB table and S3 bucket, with real Amazon Transcribe (hi-IN) and a
+real Bedrock call through Strands Agents:
+
+```powershell
+$env:AWS_PROFILE="andaaz"; $env:TABLE_NAME="<Data stack table>"; $env:MEDIA_BUCKET="<Data stack bucket>"
+backend/.venv/Scripts/python scripts/live_aws_api.py
+npm --prefix frontend run dev -- --mode live
+```
+
+How it works:
+- The browser uploads straight to S3 using a presigned URL.
+- The backend log panel (`/api/__devlog`) shows every AWS call as it happens.
+- There is no Cognito; a fixed dev user is used. This mode is for local demos only.
+
+If the account isn't allowed to invoke Bedrock yet, the refusal is logged and a labelled sample extraction is used instead (`tests/fixtures/sample_extraction_gajar.json`, tagged `LOCAL_FAKE`). Transcription, timestamps, validation and storage stay real.

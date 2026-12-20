@@ -4,35 +4,41 @@
     {
       "name": "local-api",
       "runtimeExecutable": "backend/.venv/Scripts/python.exe",
-      "runtimeArgs": [
-        "scripts/local_api.py"
-      ],
+      "runtimeArgs": ["scripts/local_api.py"],
+      "port": 8787,
+      "autoPort": false
+    },
+    {
+      "name": "live-aws-api",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["scripts/live_aws_api.py"],
+      "env": {
+        "AWS_PROFILE": "andaaz",
+        "AWS_DEFAULT_REGION": "ap-south-1",
+        "TABLE_NAME": "Andaaz-dev-Data-TableCD117FA1-17MUCI4CU5YOZ",
+        "MEDIA_BUCKET": "andaaz-dev-data-mediaa721a567-4n4wyd64dxud",
+        "PYTHONIOENCODING": "utf-8"
+      },
       "port": 8787,
       "autoPort": false
     },
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "frontend",
-        "run",
-        "dev"
-      ],
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "web-live",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--mode", "live"],
+      "port": 5173,
+      "autoPort": false
     },
     {
       "name": "web-aws",
       "runtimeExecutable": "npm",
-      "runtimeArgs": [
-        "--prefix",
-        "frontend",
-        "run",
-        "dev",
-        "--",
-        "--mode",
-        "aws"
-      ],
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--mode", "aws"],
       "port": 5173,
       "autoPort": false
     }
