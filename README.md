@@ -2,6 +2,8 @@
 
 > Don't just transcribe the recipe. Preserve the wisdom behind it.
 
+**[Watch the demo video](https://youtu.be/u0m1uweBH-c)** (2 min 23 s)
+
 Record a family member cooking (Hindi / English / Hinglish). Amazon Transcribe writes down what was said with
 timestamps, a Strands agent on Amazon Bedrock structures it into a recipe, and **deterministic code** makes sure
 vague amounts like *thoda sa*, *ek mutthi*, *andaaz se* are never turned into invented numbers — they become

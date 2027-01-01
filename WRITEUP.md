@@ -2,7 +2,7 @@
 
 > Don't just transcribe the recipe. Preserve the wisdom behind it.
 
-**Repo:** https://github.com/agrawalayush29/andaaz-se · **Demo video:** _<add your YouTube link>_
+**Repo:** https://github.com/agrawalayush29/andaaz-se · **Demo video:** https://youtu.be/u0m1uweBH-c
 
 **Team:** Ayush Agrawal (lead), Shourya Pachouri, Ayush Gupta, Someah Varshney. See [CONTRIBUTORS.md](CONTRIBUTORS.md).
 
